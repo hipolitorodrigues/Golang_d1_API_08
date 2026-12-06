@@ -1,47 +1,47 @@
-# API de Carros (Go)
+# Cars API (Go)
 
-API REST simples para consultar e gerenciar carros (SQLite), com documentação interativa e autenticação nas operações de escrita.
+A simple REST API to query and manage cars (SQLite), with interactive documentation and authentication on write operations.
 
-**Demo online:** [https://golang-d1-api-08.onrender.com/docs](https://golang-d1-api-08.onrender.com/docs)
+**Live demo:** [https://golang-d1-api-08.onrender.com/docs](https://golang-d1-api-08.onrender.com/docs)
 
-> **Dica:** no plano gratuito o servidor “dorme” após um tempo sem uso. A primeira abertura pode levar cerca de 1 minuto.
+> **Note:** on the free plan, the server spins down after idle time. The first request may take about 1 minute.
 
-Consultas (`GET`) **não** precisam de chave. Criar, editar, apagar e reset **precisam** do header `X-API-Key`.
+`GET` requests do **not** require a key. Create, update, delete, and reset **do** require the `X-API-Key` header.
 
-- **No deploy online**, a chave é: `123`
-- **No seu computador**, a chave é a que você definir ao iniciar a API (veja a seção 3)
-
----
-
-## OPÇÃO 1. Testar no navegador (mais fácil)
-
-1. Abra: [https://golang-d1-api-08.onrender.com/docs](https://golang-d1-api-08.onrender.com/docs)
-2. No topo, confira se o servidor selecionado é **Render** (`https://golang-d1-api-08.onrender.com`).
-3. Para só visualizar dados:
-   - Abra `GET /carros`
-   - Clique em **Try it out** → **Execute**
-4. Para criar/editar/apagar:
-   - Clique em **Authorize**
-   - Digite `123`
-   - Confirme em **Authorize** → **Close**
-   - Escolha uma operação (ex.: `POST /carros`) → **Try it out** → preencha o JSON → **Execute**
-
-Pronto: a resposta aparece na própria página.
+- **On the live deploy**, the key is: `123`
+- **On your machine**, the key is whatever you set when starting the API (see Option 3)
 
 ---
 
-## OPÇÃO 2. Testar no Postman
+## OPTION 1. Try it in the browser (easiest)
 
-1. Crie uma request com a URL base: `https://golang-d1-api-08.onrender.com`
-2. Exemplos rápidos:
-   - **Listar carros:** `GET` `https://golang-d1-api-08.onrender.com/carros`
-   - **Buscar por id:** `GET` `https://golang-d1-api-08.onrender.com/carros/1`
-   - **Criar carro:** `POST` `https://golang-d1-api-08.onrender.com/carros`
-3. Nas rotas de escrita (`POST`, `PUT`, `PATCH`, `DELETE`, `POST /reset`):
-   - Aba **Headers**
+1. Open: [https://golang-d1-api-08.onrender.com/docs](https://golang-d1-api-08.onrender.com/docs)
+2. At the top, make sure the selected server is **Render** (`https://golang-d1-api-08.onrender.com`).
+3. To view data only:
+   - Open `GET /carros`
+   - Click **Try it out** → **Execute**
+4. To create/update/delete:
+   - Click **Authorize**
+   - Enter `123`
+   - Confirm with **Authorize** → **Close**
+   - Pick an operation (e.g. `POST /carros`) → **Try it out** → fill in the JSON → **Execute**
+
+Done — the response shows up on the same page.
+
+---
+
+## OPTION 2. Try it in Postman
+
+1. Create a request with base URL: `https://golang-d1-api-08.onrender.com`
+2. Quick examples:
+   - **List cars:** `GET` `https://golang-d1-api-08.onrender.com/carros`
+   - **Get by id:** `GET` `https://golang-d1-api-08.onrender.com/carros/1`
+   - **Create a car:** `POST` `https://golang-d1-api-08.onrender.com/carros`
+3. For write routes (`POST`, `PUT`, `PATCH`, `DELETE`, `POST /reset`):
+   - Open the **Headers** tab
    - Key: `X-API-Key`
    - Value: `123`
-4. Em `POST` / `PUT` / `PATCH`, use body **raw** → **JSON**, por exemplo:
+4. For `POST` / `PUT` / `PATCH`, use body **raw** → **JSON**, for example:
 
 ```json
 {
@@ -51,68 +51,68 @@ Pronto: a resposta aparece na própria página.
 }
 ```
 
-5. Clique em **Send** e veja o status e o JSON de resposta.
+5. Click **Send** and check the status and JSON response.
 
-Documentação visual (opcional): a mesma do navegador em `/docs`.
+Visual docs (optional): the same browser UI at `/docs`.
 
 ---
 
-## OPÇÃO 3. Rodar no seu computador (a partir do GitHub)
+## OPTION 3. Run it on your computer (from GitHub)
 
-### O que você precisa
-- Windows (o executável do repositório é `bin/api.exe`)
-- Git (ou download ZIP do repositório)
+### What you need
+- Windows (the repo executable is `bin/api.exe`)
+- Git (or download the repository ZIP)
 
-### Passos
+### Steps
 
-1. Clone o repositório (ou baixe o ZIP e extraia):
+1. Clone the repository (or download the ZIP and extract it):
 
 ```bash
 git clone https://github.com/hipolitorodrigues/Golang_d1_API_08.git
 cd Golang_d1_API_08
 ```
 
-2. Na **raiz do projeto** (onde estão as pastas `bin/` e `data/`), defina **qualquer** chave e inicie com o EXE:
+2. From the **project root** (where the `bin/` and `data/` folders are), set **any** key and start the EXE:
 
 **Windows (PowerShell):**
 
 ```powershell
-$env:API_KEY="sua-chave-secreta"; .\bin\api.exe
+$env:API_KEY="your-secret-key"; .\bin\api.exe
 ```
 
-3. Abra no navegador: [http://localhost:8080/docs](http://localhost:8080/docs)
+3. Open in your browser: [http://localhost:8080/docs](http://localhost:8080/docs)
 
-4. Em `/docs`, no seletor de servidor, escolha **Servidor local**.
+4. In `/docs`, use the server dropdown and choose **Servidor local** (local server).
 
-5. Em **Authorize**, use a mesma chave que você colocou em `API_KEY` (no exemplo acima: `sua-chave-secreta`).
+5. In **Authorize**, use the same key you set in `API_KEY` (in the example above: `your-secret-key`).
 
-### Opcional: iniciar pelo código (`main.go`)
+### Optional: start from source (`main.go`)
 
-Só se quiser rodar a partir do código-fonte (exige [Go](https://go.dev/dl/) instalado):
+Only if you want to run from source code (requires [Go](https://go.dev/dl/) installed):
 
 **Windows (PowerShell):**
 
 ```powershell
-$env:API_KEY="sua-chave-secreta"; go run .\cmd\api\main.go
+$env:API_KEY="your-secret-key"; go run .\cmd\api\main.go
 ```
 
 **macOS / Linux:**
 
 ```bash
-export API_KEY="sua-chave-secreta"; go run cmd/api/main.go
+export API_KEY="your-secret-key"; go run cmd/api/main.go
 ```
 
 ---
 
-## O que esta API faz
+## What this API does
 
-| Ação | Rota | Precisa de chave? |
+| Action | Route | Key required? |
 |------|------|-------------------|
-| Página inicial | `GET /` | Não |
-| Listar carros | `GET /carros` | Não |
-| Buscar carro | `GET /carros/{id}` | Não |
-| Criar / editar / apagar | `POST` `PUT` `PATCH` `DELETE` `/carros...` | Sim |
-| Restaurar banco | `POST /reset` | Sim |
-| Documentação | `GET /docs` | Não |
+| Home page | `GET /` | No |
+| List cars | `GET /carros` | No |
+| Get car | `GET /carros/{id}` | No |
+| Create / update / delete | `POST` `PUT` `PATCH` `DELETE` `/carros...` | Yes |
+| Restore database | `POST /reset` | Yes |
+| Documentation | `GET /docs` | No |
 
-Stack: **Go**, **SQLite**, documentação **OpenAPI / Swagger UI**, autenticação por header **`X-API-Key`**.
+Stack: **Go**, **SQLite**, **OpenAPI / Swagger UI** docs, authentication via **`X-API-Key`** header.
