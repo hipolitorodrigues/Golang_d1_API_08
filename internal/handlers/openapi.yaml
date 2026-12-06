@@ -1,0 +1,525 @@
+openapi: 3.0.3
+info:
+  title: API de Carros
+  description: API REST para CRUD de carros com SQLite.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Servidor local
+
+tags:
+  - name: Home
+    description: Página inicial
+  - name: Carros
+    description: Operações com carros
+  - name: Admin
+    description: Operações administrativas
+
+paths:
+  /reset:
+    post:
+      tags:
+        - Admin
+      summary: Restaurar banco a partir do backup
+      description: |
+        Fecha a conexão atual, copia `database_estudo_ii-BKP.db`
+        sobre `database_estudo_ii.db` e reabre o banco.
+      operationId: resetBanco
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "200":
+          description: Banco restaurado com sucesso
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mensagem:
+                    type: string
+              example:
+                mensagem: Banco de dados restaurado a partir do backup.
+        "401":
+          $ref: "#/components/responses/NaoAutorizado"
+        "500":
+          $ref: "#/components/responses/ErroInterno"
+
+  /:
+    get:
+      tags:
+        - Home
+      summary: Página home
+      description: Retorna uma mensagem de texto simples confirmando que a API está ativa.
+      operationId: getHome
+      responses:
+        "200":
+          description: Mensagem da home
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: API de Carros - Página Home
+
+  /carros:
+    get:
+      tags:
+        - Carros
+      summary: Listar carros
+      description: |
+        Lista todos os carros.
+        Se o query parameter `marca` for informado, filtra pela marca (comparação case-insensitive).
+      operationId: listarCarros
+      parameters:
+        - name: marca
+          in: query
+          required: false
+          description: Filtra carros pela marca
+          schema:
+            type: string
+          example: Toyota
+      responses:
+        "200":
+          description: Lista de carros
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Carro"
+              examples:
+                listaCompleta:
+                  summary: Lista de carros
+                  value:
+                    - id: 1
+                      marca: Toyota
+                      modelo: Corolla
+                      ano: 2020
+                    - id: 2
+                      marca: Honda
+                      modelo: Civic
+                      ano: 2019
+                listaVazia:
+                  summary: Nenhum carro encontrado
+                  value: []
+        "500":
+          $ref: "#/components/responses/ErroInterno"
+
+    post:
+      tags:
+        - Carros
+      summary: Adicionar carro
+      description: Cria um novo carro na tabela `lista_carros`.
+      operationId: adicionarCarro
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CarroCreate"
+            examples:
+              novoCarro:
+                summary: Exemplo de criação
+                value:
+                  marca: Fiat
+                  modelo: Argo
+                  ano: 2022
+      responses:
+        "201":
+          description: Carro criado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Carro"
+              example:
+                id: 3
+                marca: Fiat
+                modelo: Argo
+                ano: 2022
+        "400":
+          description: JSON inválido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErroJSON"
+              example:
+                erro: Formato de JSON inválido
+        "401":
+          $ref: "#/components/responses/NaoAutorizado"
+        "500":
+          $ref: "#/components/responses/ErroInterno"
+
+  /carros/{id}:
+    get:
+      tags:
+        - Carros
+      summary: Buscar carro por ID
+      description: Retorna um carro específico pelo ID.
+      operationId: buscarCarro
+      parameters:
+        - $ref: "#/components/parameters/CarroId"
+      responses:
+        "200":
+          description: Carro encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Carro"
+              example:
+                id: 1
+                marca: Toyota
+                modelo: Corolla
+                ano: 2020
+        "400":
+          $ref: "#/components/responses/IdInvalido"
+        "404":
+          $ref: "#/components/responses/CarroNaoEncontrado"
+        "500":
+          $ref: "#/components/responses/ErroInterno"
+
+    put:
+      tags:
+        - Carros
+      summary: Atualizar carro completo
+      description: |
+        Atualiza todos os campos do carro.
+        Os campos `marca`, `modelo` e `ano` são obrigatórios e devem ser válidos.
+      operationId: atualizarCarro
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - $ref: "#/components/parameters/CarroId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CarroUpdate"
+            examples:
+              atualizacaoCompleta:
+                summary: Exemplo de PUT
+                value:
+                  marca: Toyota
+                  modelo: Corolla Cross
+                  ano: 2024
+      responses:
+        "200":
+          description: Carro atualizado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Carro"
+              example:
+                id: 1
+                marca: Toyota
+                modelo: Corolla Cross
+                ano: 2024
+        "400":
+          description: JSON inválido ou campos obrigatórios ausentes/inválidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErroJSON"
+              examples:
+                jsonInvalido:
+                  value:
+                    erro: Formato de JSON inválido
+                camposInvalidos:
+                  value:
+                    erro: Os campos marca, modelo e ano são obrigatórios e válidos.
+                idInvalido:
+                  value:
+                    erro: ID inválido! Digite um número inteiro.
+        "401":
+          $ref: "#/components/responses/NaoAutorizado"
+        "404":
+          $ref: "#/components/responses/CarroNaoEncontrado"
+        "500":
+          $ref: "#/components/responses/ErroInterno"
+
+    patch:
+      tags:
+        - Carros
+      summary: Atualizar carro parcialmente
+      description: |
+        Atualiza apenas os campos enviados no body.
+        É necessário enviar ao menos um entre `marca`, `modelo` e `ano`.
+      operationId: atualizarCarroParcial
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - $ref: "#/components/parameters/CarroId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CarroPatch"
+            examples:
+              atualizarMarca:
+                summary: Atualizar só a marca
+                value:
+                  marca: Chevrolet
+              atualizarAno:
+                summary: Atualizar só o ano
+                value:
+                  ano: 2021
+              atualizarVarios:
+                summary: Atualizar modelo e ano
+                value:
+                  modelo: Onix
+                  ano: 2023
+      responses:
+        "200":
+          description: Carro atualizado parcialmente com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Carro"
+              example:
+                id: 1
+                marca: Chevrolet
+                modelo: Corolla
+                ano: 2020
+        "400":
+          description: JSON inválido, nenhum campo enviado ou campo inválido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErroJSON"
+              examples:
+                jsonInvalido:
+                  value:
+                    erro: Formato de JSON inválido
+                nenhumCampo:
+                  value:
+                    erro: Envie ao menos um campo (marca, modelo ou ano) para atualizar.
+                marcaVazia:
+                  value:
+                    erro: O campo marca não pode ficar vazio.
+                modeloVazio:
+                  value:
+                    erro: O campo modelo não pode ficar vazio.
+                anoInvalido:
+                  value:
+                    erro: O campo ano deve ser maior que zero.
+                idInvalido:
+                  value:
+                    erro: ID inválido! Digite um número inteiro.
+        "401":
+          $ref: "#/components/responses/NaoAutorizado"
+        "404":
+          $ref: "#/components/responses/CarroNaoEncontrado"
+        "500":
+          $ref: "#/components/responses/ErroInterno"
+
+    delete:
+      tags:
+        - Carros
+      summary: Remover carro
+      description: Remove um carro pelo ID e retorna o registro removido.
+      operationId: deletarCarro
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - $ref: "#/components/parameters/CarroId"
+      responses:
+        "200":
+          description: Carro removido com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Carro"
+              example:
+                id: 1
+                marca: Toyota
+                modelo: Corolla
+                ano: 2020
+        "400":
+          $ref: "#/components/responses/IdInvalido"
+        "401":
+          $ref: "#/components/responses/NaoAutorizado"
+        "404":
+          $ref: "#/components/responses/CarroNaoEncontrado"
+        "500":
+          $ref: "#/components/responses/ErroInterno"
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: |
+        Chave de API exigida nas operações de escrita (POST, PUT, PATCH, DELETE) e no POST /reset.
+
+        No Swagger UI: clique em Authorize e informe a chave.
+
+        No curl, envie o header explicitamente:
+        ```
+        curl -X PUT 'http://localhost:8080/carros/1' \
+          -H 'Content-Type: application/json' \
+          -H 'X-API-Key: SUA_CHAVE' \
+          -d '{"marca":"Toyota","modelo":"Corolla Cross","ano":2024}'
+        ```
+
+  parameters:
+    CarroId:
+      name: id
+      in: path
+      required: true
+      description: ID numérico do carro
+      schema:
+        type: integer
+        minimum: 1
+      example: 1
+
+  schemas:
+    Carro:
+      type: object
+      required:
+        - id
+        - marca
+        - modelo
+        - ano
+      properties:
+        id:
+          type: integer
+          description: Identificador gerado pelo banco
+          example: 1
+        marca:
+          type: string
+          description: Marca do carro
+          example: Toyota
+        modelo:
+          type: string
+          description: Modelo do carro
+          example: Corolla
+        ano:
+          type: integer
+          description: Ano do carro
+          example: 2020
+
+    CarroCreate:
+      type: object
+      required:
+        - marca
+        - modelo
+        - ano
+      properties:
+        marca:
+          type: string
+          example: Fiat
+        modelo:
+          type: string
+          example: Argo
+        ano:
+          type: integer
+          example: 2022
+      description: |
+        Body para criação. O campo `id` não precisa ser enviado;
+        ele é gerado automaticamente pelo SQLite.
+
+    CarroUpdate:
+      type: object
+      required:
+        - marca
+        - modelo
+        - ano
+      properties:
+        marca:
+          type: string
+          minLength: 1
+          example: Toyota
+        modelo:
+          type: string
+          minLength: 1
+          example: Corolla Cross
+        ano:
+          type: integer
+          exclusiveMinimum: 0
+          example: 2024
+      description: Body completo exigido pelo PUT.
+
+    CarroPatch:
+      type: object
+      properties:
+        marca:
+          type: string
+          minLength: 1
+          example: Chevrolet
+        modelo:
+          type: string
+          minLength: 1
+          example: Onix
+        ano:
+          type: integer
+          exclusiveMinimum: 0
+          example: 2023
+      description: |
+        Body parcial do PATCH.
+        Envie ao menos um dos campos: `marca`, `modelo` ou `ano`.
+      additionalProperties: false
+
+    ErroJSON:
+      type: object
+      required:
+        - erro
+      properties:
+        erro:
+          type: string
+          description: Mensagem de erro padronizada
+          example: Carro não encontrado!
+
+  responses:
+    IdInvalido:
+      description: ID inválido na URL
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErroJSON"
+          example:
+            erro: ID inválido! Digite um número inteiro.
+
+    NaoAutorizado:
+      description: Autenticação ausente ou inválida
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErroJSON"
+          example:
+            erro: Não autorizado. Informe um X-API-Key válido.
+
+    CarroNaoEncontrado:
+      description: Carro não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErroJSON"
+          example:
+            erro: Carro não encontrado!
+
+    ErroInterno:
+      description: Erro interno do servidor / banco de dados
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErroJSON"
+          examples:
+            consulta:
+              value:
+                erro: Erro ao consultar o banco de dados.
+            leitura:
+              value:
+                erro: Erro ao ler os dados do carro.
+            salvar:
+              value:
+                erro: Erro ao salvar o carro no banco de dados.
+            atualizar:
+              value:
+                erro: Erro ao atualizar o carro no banco de dados.
+            remover:
+              value:
+                erro: Erro ao remover o carro do banco de dados.
