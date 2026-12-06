@@ -70,5 +70,13 @@ func main() {
 	fmt.Println("Log de requisições em:", middleware.RequestLogPath)
 	fmt.Println("Pressione CTRL + C no terminal para desligar o servidor.")
 
-	log.Fatal(http.ListenAndServe("localhost:8080", middleware.RequestLog(requestLogger, mux)))
+	// log.Fatal(http.ListenAndServe("localhost:8080", middleware.RequestLog(requestLogger, mux))) // Para rodar localmente
+
+	// Para rodar no Docker. O Docker mapeia a porta 8080 do container para a porta 8080 do host.
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	addr := "0.0.0.0:" + port
+	log.Fatal(http.ListenAndServe(addr, middleware.RequestLog(requestLogger, mux)))
 }
