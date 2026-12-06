@@ -27,6 +27,10 @@ func main() {
 		os.Exit(1)
 	}
 
+	if err := os.MkdirAll("logs", 0o755); err != nil { // d1🛠️ Cria a pasta de log se não existir
+		log.Fatal("Erro ao criar a pasta de log: ", err)
+	}
+
 	logFile, err := os.OpenFile(middleware.RequestLogPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if err != nil {
 		log.Fatal("Erro ao abrir o arquivo de log: ", err)
@@ -70,9 +74,9 @@ func main() {
 	fmt.Println("Log de requisições em:", middleware.RequestLogPath)
 	fmt.Println("Pressione CTRL + C no terminal para desligar o servidor.")
 
-	// log.Fatal(http.ListenAndServe("localhost:8080", middleware.RequestLog(requestLogger, mux))) // Para rodar localmente
+	// d1⚙️1 log.Fatal(http.ListenAndServe("localhost:8080", middleware.RequestLog(requestLogger, mux))) // Para rodar localmente
 
-	// Para rodar no Docker. O Docker mapeia a porta 8080 do container para a porta 8080 do host.
+	// ⚙️2 Para rodar no Docker. O Docker mapeia a porta 8080 do container para a porta 8080 do host.
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
