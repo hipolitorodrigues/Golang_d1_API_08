@@ -97,7 +97,7 @@ func RequireAPIKey(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
-// d2🔧 CORS é um middleware que adiciona os cabeçalhos CORS às respostas HTTP.
+// d2🔧1 CORS é um middleware que adiciona os cabeçalhos CORS às respostas HTTP.
 func CORS(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*") // * significa que qualquer site no mundo pode chamar sua API

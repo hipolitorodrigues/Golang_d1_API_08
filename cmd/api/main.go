@@ -76,12 +76,12 @@ func main() {
 
 	// d1⚙️1 log.Fatal(http.ListenAndServe("localhost:8080", middleware.RequestLog(requestLogger, mux))) // Para rodar localmente
 
-	// ⚙️2 Para rodar no Docker. O Docker mapeia a porta 8080 do container para a porta 8080 do host.
+	// d1⚙️2 Para rodar no Docker. O Docker mapeia a porta 8080 do container para a porta 8080 do host.
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
 	}
 	addr := "0.0.0.0:" + port
 	//log.Fatal(http.ListenAndServe(addr, middleware.RequestLog(requestLogger, mux))) // Subistituído para a linha abaixo para adicionar o middleware CORS
-	log.Fatal(http.ListenAndServe(addr, middleware.CORS(middleware.RequestLog(requestLogger, mux)))) // d2🔧 Adiciona o middleware CORS para permitir chamadas
+	log.Fatal(http.ListenAndServe(addr, middleware.CORS(middleware.RequestLog(requestLogger, mux)))) // d2🔧2 Adiciona o middleware CORS para permitir chamadas
 }

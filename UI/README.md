@@ -1,36 +1,34 @@
-# UI estática — API de Carros
+# Static UI — Cars API
 
-Interface **HTML + Tailwind CSS + HTMX** (+ JS vanilla mínimo) para a API hospedada no Render.
+**HTML + Tailwind CSS + HTMX** interface (+ minimal vanilla JS) for the API hosted on Render.
 
 - **API:** `https://golang-d1-api-08.onrender.com`
-- **Chave de demonstração (escrita):** `123`
-- **Pasta pronta para GitHub Pages:** publique o conteúdo desta pasta `UI/` (ou configure Pages com root = `/UI`).
+- **Demo write key:** `123`
+- **Ready for GitHub Pages:** publish the contents of this `UI/` folder (or set Pages root to `/UI`).
 
-## Como testar localmente
+## How to test locally
 
-Abra `index.html` com um servidor estático simples (abrir via `file://` pode limitar `fetch`):
+Open `index.html` with a simple static server (`file://` may limit `fetch`):
 
 ```powershell
 cd UI
 python -m http.server 5500
 ```
 
-Depois acesse: http://localhost:5500
+Then open: http://localhost:5500
 
-(Use o `env01` do projeto se preferir o Python do ambiente virtual.)
+(Use the project's `env01` virtualenv if you prefer that Python environment.)
 
-## O que a UI faz
+## What the UI does
 
-- Listar carros (`GET /carros`)
-- Filtrar por marca
-- Criar (`POST`), editar (`PUT`), excluir (`DELETE`)
-- Reset do banco (`POST /reset`)
-- Campo `X-API-Key` (salvo no `localStorage` do navegador)
+- List cars (`GET /carros`)
+- Filter by brand (`marca`)
+- Create (`POST`), edit (`PUT`), delete (`DELETE`)
+- Reset the database (`POST /reset`)
+- `X-API-Key` field (saved in the browser `localStorage`)
 
-## Importante: CORS
+## Important: CORS
 
-Como a UI no **GitHub Pages** e a API no **Render** estão em domínios diferentes, o navegador exige **CORS** na API.
+Because the UI on **GitHub Pages** and the API on **Render** use different origins, the browser requires **CORS** on the API.
 
-**Hoje a API ainda não envia headers CORS.** Sem esse ajuste no backend, a UI mostra erro de rede/CORS.
-
-Não alterei o código da API (conforme a demanda). Quando quiser, peça explicitamente o middleware CORS no Go.
+Without CORS headers from the API, the UI shows a network/CORS error. The companion Go API should expose a CORS middleware (for study, `Access-Control-Allow-Origin: *` is fine).
