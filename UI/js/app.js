@@ -39,18 +39,17 @@
 
   function showStatus(message, type = "info") {
     const styles = {
+      idle: "border-white/10 bg-white/5 text-slate-400",
       info: "border-sky-400/30 bg-sky-500/10 text-sky-100",
       ok: "border-emerald-400/30 bg-emerald-500/10 text-emerald-100",
       err: "border-red-400/30 bg-red-500/10 text-red-100"
     };
-    els.status.className = `mb-6 rounded-2xl border px-4 py-3 text-sm ${styles[type] || styles.info}`;
+    els.status.className = `mb-6 min-h-[52px] rounded-2xl border px-4 py-3 text-sm ${styles[type] || styles.info}`;
     els.status.textContent = message;
-    els.status.classList.remove("hidden");
   }
 
   function clearStatus() {
-    els.status.classList.add("hidden");
-    els.status.textContent = "";
+    showStatus("Aguardando ação…", "idle");
   }
 
   async function apiFetch(path, options = {}) {
