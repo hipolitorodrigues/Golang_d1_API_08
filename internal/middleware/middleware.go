@@ -96,3 +96,18 @@ func RequireAPIKey(next http.HandlerFunc) http.HandlerFunc {
 		next(w, r)
 	}
 }
+
+// d2🔧 CORS é um middleware que adiciona os cabeçalhos CORS às respostas HTTP.
+func CORS(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", "*") // * significa que qualquer site no mundo pode chamar sua API
+		// w.Header().Set("Access-Control-Allow-Origin", "http://localhost:5500") // UI local (estudo); em produção use o domínio real da UI, ex.: https://seu-usuario.github.io
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-API-Key")
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent) // 204
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}

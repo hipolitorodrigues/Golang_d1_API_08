@@ -1,0 +1,26 @@
+**Estrutura**
+
+UI/
+- index.html
+- js/config.js    ← URL do Render + chave default
+- js/app.js       ← lista/CRUD/reset
+- README.md
+
+**Stack**
+
+- HTML + Tailwind (CDN) + HTMX
+- JS vanilla necessário porque a API responde JSON (não HTML)
+- Mustache só para montar as linhas da tabela
+
+**Como testar a UI local**
+
+```
+> cd [PASTA_DO_PROJETO]\UI
+> python -m http.server 5500
+
+Abra o navegador em `http://localhost:5500`
+```
+
+**Como testar a UI no GitHub**
+
+Para a UI no GitHub Pages falar com a API **no Render**, faça deploy dessas mudanças no repositório que o Render usa.

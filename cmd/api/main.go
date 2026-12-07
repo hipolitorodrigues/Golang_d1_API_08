@@ -82,5 +82,6 @@ func main() {
 		port = "8080"
 	}
 	addr := "0.0.0.0:" + port
-	log.Fatal(http.ListenAndServe(addr, middleware.RequestLog(requestLogger, mux)))
+	//log.Fatal(http.ListenAndServe(addr, middleware.RequestLog(requestLogger, mux))) // Subistituído para a linha abaixo para adicionar o middleware CORS
+	log.Fatal(http.ListenAndServe(addr, middleware.CORS(middleware.RequestLog(requestLogger, mux)))) // d2🔧 Adiciona o middleware CORS para permitir chamadas
 }
