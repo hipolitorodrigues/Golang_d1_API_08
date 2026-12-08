@@ -36,6 +36,7 @@ Done — the response shows up on the same page.
 2. Quick examples:
    - **List cars:** `GET` `https://golang-d1-api-08.onrender.com/carros`
    - **Get by id:** `GET` `https://golang-d1-api-08.onrender.com/carros/1`
+   - **Get by parameter:** `GET` `https://golang-d1-api-08.onrender.com/carros?marca=honda`
    - **Create a car:** `POST` `https://golang-d1-api-08.onrender.com/carros`
 3. For write routes (`POST`, `PUT`, `PATCH`, `DELETE`, `POST /reset`):
    - Open the **Headers** tab
@@ -101,6 +102,16 @@ $env:API_KEY="your-secret-key"; go run .\cmd\api\main.go
 ```bash
 export API_KEY="your-secret-key"; go run cmd/api/main.go
 ```
+
+---
+
+## OPTION 4. Use the web UI (GitHub Pages)
+
+1. Open: [https://hipolitorodrigues.github.io/Golang_d1_API_08-UI/](https://hipolitorodrigues.github.io/Golang_d1_API_08-UI/)
+2. For write actions, use the demo key `123` in the **X-API-Key** field.
+3. List, filter, create, edit, delete, or reset from the page.
+
+> **Note:** this UI is a convenience front end. It may **not** expose every method available in the API. For the full surface (including operations the UI omits), use **OPTION 1** (`/docs`) or **OPTION 2** (Postman).
 
 ---
 

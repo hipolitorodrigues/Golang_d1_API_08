@@ -36,6 +36,7 @@ Pronto: a resposta aparece na própria página.
 2. Exemplos rápidos:
    - **Listar carros:** `GET` `https://golang-d1-api-08.onrender.com/carros`
    - **Buscar por id:** `GET` `https://golang-d1-api-08.onrender.com/carros/1`
+   - **Buscar por parâmetro:** `GET` `https://golang-d1-api-08.onrender.com/carros?marca=honda`
    - **Criar carro:** `POST` `https://golang-d1-api-08.onrender.com/carros`
 3. Nas rotas de escrita (`POST`, `PUT`, `PATCH`, `DELETE`, `POST /reset`):
    - Aba **Headers**
@@ -101,6 +102,16 @@ $env:API_KEY="sua-chave-secreta"; go run .\cmd\api\main.go
 ```bash
 export API_KEY="sua-chave-secreta"; go run cmd/api/main.go
 ```
+
+---
+
+## OPÇÃO 4. Usar a interface web (GitHub Pages)
+
+1. Abra: [https://hipolitorodrigues.github.io/Golang_d1_API_08-UI/](https://hipolitorodrigues.github.io/Golang_d1_API_08-UI/)
+2. Nas operações de escrita, use a chave de demonstração `123` no campo **X-API-Key**.
+3. Liste, filtre, crie, edite, exclua ou restaure o banco pela página.
+
+> **Nota:** esta UI é um front end de conveniência. Ela pode **não** expor todos os métodos disponíveis na API. Para a superfície completa (incluindo o que a UI omitir), use a **OPÇÃO 1** (`/docs`) ou a **OPÇÃO 2** (Postman).
 
 ---
 
