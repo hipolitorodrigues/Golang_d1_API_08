@@ -1,10 +1,12 @@
 # UI estática — API de Carros
 
-Interface **HTML + Tailwind CSS + HTMX** (+ JS vanilla mínimo) para a API hospedada no Render.
+Interface **HTML + Tailwind CSS + HTMX** (+ JS vanilla mínimo) para a API de Carros.
 
-- **API:** `https://golang-d1-api-08.onrender.com`
+- **UI online (GitHub Pages):** [https://hipolitorodrigues.github.io/Golang_d1_API_08-UI/](https://hipolitorodrigues.github.io/Golang_d1_API_08-UI/)
+- **API (Render):** [https://golang-d1-api-08.onrender.com](https://golang-d1-api-08.onrender.com)
 - **Chave de demonstração (escrita):** `123`
-- **Pasta pronta para GitHub Pages:** publique o conteúdo desta pasta `UI/` (ou configure Pages com root = `/UI`).
+
+Esta UI interage com a API no Render. É um front end de conveniência e pode **não** expor todos os métodos disponíveis na API. Para a superfície completa, use a documentação em `https://golang-d1-api-08.onrender.com/docs` ou um cliente como o Postman.
 
 ## Como testar localmente
 
@@ -16,8 +18,6 @@ python -m http.server 5500
 ```
 
 Depois acesse: http://localhost:5500
-
-(Use o `env01` do projeto se preferir o Python do ambiente virtual.)
 
 ## O que a UI faz
 

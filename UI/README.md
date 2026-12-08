@@ -1,10 +1,12 @@
 # Static UI — Cars API
 
-**HTML + Tailwind CSS + HTMX** interface (+ minimal vanilla JS) for the API hosted on Render.
+**HTML + Tailwind CSS + HTMX** interface (+ minimal vanilla JS) for the Cars API.
 
-- **API:** `https://golang-d1-api-08.onrender.com`
+- **Live UI (GitHub Pages):** [https://hipolitorodrigues.github.io/Golang_d1_API_08-UI/](https://hipolitorodrigues.github.io/Golang_d1_API_08-UI/)
+- **API (Render):** [https://golang-d1-api-08.onrender.com](https://golang-d1-api-08.onrender.com)
 - **Demo write key:** `123`
-- **Ready for GitHub Pages:** publish the contents of this `UI/` folder (or set Pages root to `/UI`).
+
+This UI talks to the Render API above. It is a convenience front end and may **not** expose every method available in the API. For the full API surface, use the Swagger docs at `https://golang-d1-api-08.onrender.com/docs` or a client such as Postman.
 
 ## How to test locally
 
@@ -16,8 +18,6 @@ python -m http.server 5500
 ```
 
 Then open: http://localhost:5500
-
-(Use the project's `env01` virtualenv if you prefer that Python environment.)
 
 ## What the UI does
 
